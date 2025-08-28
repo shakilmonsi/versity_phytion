@@ -1,0 +1,25 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-free:23.5-slim
+    container_name: oracle-db
+    environment:
+      - ORACLE_PASSWORD=oracle
+    ports:
+      - '1522:1521'
+      - '5501:5500' # <-- এই লাইনটি একটি নতুন পোর্টে পরিবর্তন করুন
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          "echo 'SELECT 1 FROM dual;' | sqlplus -s system/oracle@localhost/FREEPDB1 || exit 1",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+  python-app:
+    build: .
+    container_name: python-oracle-app
+    depends_on:
+      oracle-db:
+        condition: service_healthy
