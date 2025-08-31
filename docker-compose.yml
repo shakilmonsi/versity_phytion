@@ -6,7 +6,7 @@ services:
       - ORACLE_PASSWORD=oracle
     ports:
       - '1522:1521'
-      - '5501:5500' # <-- এই লাইনটি একটি নতুন পোর্টে পরিবর্তন করুন
+      - '5501:5500'
     healthcheck:
       test:
         [
